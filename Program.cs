@@ -23,6 +23,7 @@ public static class Logic
                 TestWorkstationGc.Run();
                 break;
             case "3":
+                TestGcNoRegion.Run();
                 break;
             case "quit":
                 return false;
