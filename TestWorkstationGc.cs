@@ -12,8 +12,8 @@ public static class TestWorkstationGc
         Task.Run(WaitForGcNotification);
 
         Parallel.Invoke(
-            () => GenerateMemoryLoad(100_000),
-            () => GenerateMemoryLoad(200_000),
+            () => GenerateMemoryLoad(100_000, 3_000),
+            () => GenerateMemoryLoad(200_000, 6_000),
             GenerateFileOperations,
             GenerateConsoleOutput
         );
@@ -47,7 +47,7 @@ public static class TestWorkstationGc
         }
     }
 
-    private static void GenerateMemoryLoad(int objectCount)
+    private static void GenerateMemoryLoad(int objectCount, int objectSize)
     {
         const int loopCount = 40;
 
@@ -56,7 +56,7 @@ public static class TestWorkstationGc
             var list = new List<byte[]>();
             for (var i = 0; i < objectCount; i++)
             {
-                list.Add(new byte[1_000]);
+                list.Add(new byte[objectSize]);
             }
         }
     }
@@ -71,6 +71,7 @@ public static class TestWorkstationGc
             var tempFile = Path.GetTempFileName();
             File.WriteAllText(tempFile, "GC test data");
             var data = File.ReadAllText(tempFile);
+            Console.Write(data.Length);
             File.Delete(tempFile);
             Thread.Sleep(sleepTimeMs);
         }
@@ -78,8 +79,8 @@ public static class TestWorkstationGc
 
     private static void GenerateConsoleOutput()
     {
-        const int sleepTimeMs = 30;
-        const int loopCount = 100;
+        const int sleepTimeMs = 20;
+        const int loopCount = 300;
 
         for (var loop = 0; loop < loopCount; loop++)
         {
