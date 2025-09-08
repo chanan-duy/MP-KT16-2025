@@ -21,7 +21,7 @@ public static class TestConcurrentGc
      */
     public static void Run()
     {
-        for (var i = 0; i < 1000; i++)
+        for (var i = 0; i < 2000; i++)
         {
             GC.Collect();
             GC.WaitForPendingFinalizers();
