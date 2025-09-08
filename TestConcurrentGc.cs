@@ -8,6 +8,17 @@ public static class TestConcurrentGc
     private static readonly List<int> Gen1Measurements = [];
     private static readonly List<int> Gen2Measurements = [];
 
+    /*
+        default:
+        average gen0: 191.864
+        average gen1: 192.751
+        average gen2: 542.265
+
+        no concurrent gc:
+        average gen0: 193.68
+        average gen1: 198.588
+        average gen2: 572.238
+     */
     public static void Run()
     {
         for (var i = 0; i < 1000; i++)

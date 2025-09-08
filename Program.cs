@@ -2,20 +2,40 @@
 
 public static class Logic
 {
+    private static void PrintNewLine()
+    {
+        Console.Write(Environment.NewLine);
+    }
+
+    private static bool MainLoop()
+    {
+        Console.WriteLine("\nЧто тестируем?\n1. Concurrent GC.\n2. Workstation GC\n3. Test GC no region");
+
+        PrintNewLine();
+
+        var input = Console.ReadLine();
+        switch (input)
+        {
+            case "1":
+                TestConcurrentGc.Run();
+                break;
+            case "2":
+                TestWorkstationGc.Run();
+                break;
+            case "3":
+                break;
+            case "quit":
+                return false;
+        }
+
+        return true;
+    }
+
     public static void Run()
     {
-        TestConcurrentGc.Run();
-        /*
-            default:
-            average gen0: 191.864
-            average gen1: 192.751
-            average gen2: 542.265
-
-            no concurrent gc:
-            average gen0: 193.68
-            average gen1: 198.588
-            average gen2: 572.238
-         */
+        while (MainLoop())
+        {
+        }
     }
 }
 
