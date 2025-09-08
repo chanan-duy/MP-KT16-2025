@@ -2,6 +2,8 @@
 
 ## КТ №16 Параллельная и фоновая сборка мусора
 
+> Edit `.csproj` to switch between concurrent gc (on/off) and server/workstation gc
+
 ### Задание 1. Результат. Concurrent GC - on/off. 2000 iterations
 
 | generation | default | no concurrent gc |
