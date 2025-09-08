@@ -9,7 +9,7 @@ public static class Logic
 
     private static bool MainLoop()
     {
-        Console.WriteLine("\nЧто тестируем?\n1. Concurrent GC.\n2. Workstation GC\n3. Test GC no region");
+        Console.WriteLine("\nЧто тестируем?\n1. Concurrent GC.\n2. Workstation GC\n3. Test GC no region\nquit - quit");
 
         PrintNewLine();
 
